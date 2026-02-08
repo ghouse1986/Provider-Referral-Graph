@@ -15,11 +15,13 @@ Large health systems struggle to analyze provider referral behavior:
 
 ## Project Status
 
-Phase 1 is complete in this repo:
+Phase 1 is complete and Phase 2 scaffolding is added:
 - Unity Catalog table model
 - Synthetic seed data with realistic referral behavior
 - Graph export views for Neo4j ingestion
 - Validation queries for leakage/hub/loop analysis
+- Databricks CSV export script for Neo4j
+- Neo4j constraints, load script, and analytics query pack
 
 ## Repository Layout
 
@@ -27,6 +29,10 @@ Phase 1 is complete in this repo:
 - `sql/02_seed_synthetic_data.sql`: populates dimensions/facts with synthetic healthcare data
 - `sql/03_graph_export_views.sql`: creates graph-shaped views for node/edge export
 - `sql/04_validation_queries.sql`: sanity checks and demo-ready KPIs
+- `databricks/neo4j_export_graph_csv.py`: exports graph views to Neo4j-ready CSVs
+- `neo4j/cypher/01_constraints.cypher`: graph constraints
+- `neo4j/cypher/02_load_from_csv.cypher`: Neo4j loader
+- `neo4j/cypher/03_analytics_queries.cypher`: graph analytics queries
 - `docs/GITHUB_SETUP.md`: commands to publish this to GitHub
 
 ## Quick Start (Databricks)
@@ -58,6 +64,5 @@ Use this architecture story:
 
 ## Next Build Steps
 
-- Neo4j node/edge load scripts
-- Cypher analytics query pack (loops, centrality, leakage paths)
 - BI metric layer and dashboard specs
+- Orchestration (Databricks Workflows / Fabric pipelines)
