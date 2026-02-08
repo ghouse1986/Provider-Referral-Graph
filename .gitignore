@@ -1,0 +1,29 @@
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+
+# Notebooks / exports
+*.ipynb_checkpoints
+
+# Build / logs
+dist/
+build/
+*.log
+
+# Env / secrets
+.env
+.env.*
+*.pem
+*.key
+*.p12
+
+# Databricks local artifacts
+.databricks/
